@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "Triathlon Coach",
+    "slug": "triathlon-coach",
+    "scheme": "triathloncoach",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#121212"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.triathloncoach.app",
+      "infoPlist": {
+        "NSPhotoLibraryAddUsageDescription": "Приложению нужен доступ к галерее, чтобы сохранять скриншоты статистики и карточки тренировок.",
+        "NSPhotoLibraryUsageDescription": "Приложению нужен доступ к галерее для сохранения и шеринга результатов.",
+        "UIBackgroundModes": ["remote-notification"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#4FC3F7"
+      },
+      "package": "com.triathloncoach.app",
+      "permissions": [
+        "RECEIVE_BOOT_COMPLETED",
+        "SCHEDULE_EXACT_ALARM",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#4FC3F7"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Приложению нужен доступ к галерее для сохранения скриншотов статистики.",
+          "savePhotosPermission": "Приложению нужен доступ для сохранения фото в галерею.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      [
+        "expo-document-picker",
+        {
+          "iCloudContainerEnvironment": "Production"
+        }
+      ],
+      "expo-image-picker",
+      "expo-font"
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    }
+  }
+}
